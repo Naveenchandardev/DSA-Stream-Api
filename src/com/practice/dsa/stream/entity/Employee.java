@@ -52,7 +52,7 @@ public class Employee {
                 }
                 return Double.compare(e2.getSalary(), e1.getSalary());
             })
-            .collect(Collectors.toList());
+            .toList();
 
     System.out.println("Filtered and Sorted Employees:");
     filteredEmployees.forEach(System.out::println);

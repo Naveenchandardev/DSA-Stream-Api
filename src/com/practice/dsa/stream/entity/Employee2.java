@@ -188,7 +188,7 @@ public class Employee2 {
                         Employee2::getDepartment,
                         Collectors.summingDouble(Employee2::getSalary)
                 ));
-
+        System.out.println( "Department wise total: "+total);
         System.out.println(total);
         System.out.println("---------------------------------------");
 
