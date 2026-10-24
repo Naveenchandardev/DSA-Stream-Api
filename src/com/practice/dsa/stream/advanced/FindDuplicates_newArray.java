@@ -7,6 +7,7 @@ import java.util.Set;
 import java.util.stream.IntStream;
 
 public class FindDuplicates_newArray {
+    //EPAM interview question
     public static void main(String[] args) {
         List<Integer> list = Arrays.asList(10, 20, 30, 20, 40, 10);
 
