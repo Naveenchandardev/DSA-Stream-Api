@@ -252,8 +252,19 @@ public class Employee2 {
         System.out.println("---------------------------------------");
 
 
-
-
+        Map<String, Optional<Employee2>> secondHighest_Employee_in_eachDepartment = employees.stream()
+                .collect(Collectors.groupingBy(
+                        Employee2::getDepartment,
+                        Collectors.collectingAndThen(
+                                Collectors.toList(),
+                                list -> list.stream()
+                                        .sorted(Comparator.comparingDouble(Employee2::getSalary).reversed())
+                                        .skip(1)
+                                        .findFirst()
+                        )
+                ));
+        System.out.println("Second highest employee in each department :"+ secondHighest_Employee_in_eachDepartment);
+        System.out.println("---------------------------------------");
 
     }
 }
