@@ -266,5 +266,12 @@ public class Employee2 {
         System.out.println("Second highest employee in each department :"+ secondHighest_Employee_in_eachDepartment);
         System.out.println("---------------------------------------");
 
+
+        Map.Entry<String,Long> max_employee_department = employees.stream().collect(Collectors
+                        .groupingBy(Employee2::getDepartment, Collectors.counting()))
+                .entrySet().stream()
+                .max(Map.Entry.comparingByValue()). orElse(null);
+        System.out.println("Max employee in department: "+max_employee_department);
+
     }
 }
