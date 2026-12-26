@@ -277,5 +277,12 @@ public class Employee2 {
         Map<String,Double> average_salary_of_department = employees.stream().collect(Collectors.groupingBy(Employee2::getDepartment
                 ,Collectors.averagingDouble(Employee2::getSalary)));
         System.out.println( "average salary of each department "+average_salary_of_department);
+        System.out.println("---------------------------------------");
+
+        double value = employees.stream().mapToDouble(Employee2::getSalary).average().orElse(0);
+        List<Employee2> max_salary_more_than_average = employees.stream().filter(a->a.getSalary()>value).toList();
+        System.out.println("List of employees having salary more than overall average"+max_salary_more_than_average);
+
+
     }
 }
