@@ -250,7 +250,15 @@ public class Employee2 {
 
         System.out.println(maxEmployee);
         System.out.println("---------------------------------------");
-
+        
+        Map<String, Optional<Employee2>> result3 = employees.stream()
+                .collect(Collectors.groupingBy(
+                        Employee2::getDepartment,
+                        Collectors.maxBy(
+                                Comparator.comparingDouble(Employee2::getSalary)
+                        )
+                ));
+        System.out.println("Highest paid employees in each department : "+result3);
 
         Map<String, Optional<Employee2>> secondHighest_Employee_in_eachDepartment = employees.stream()
                 .collect(Collectors.groupingBy(
@@ -296,5 +304,7 @@ public class Employee2 {
                 .filter(e -> e.getSalary() > deptAvgSalary.get(e.getDepartment()))
                 .toList();
         System.out.println("Employees earning more than their department's average salary" + result2);
+
+
     }
 }
