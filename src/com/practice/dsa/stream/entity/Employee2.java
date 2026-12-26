@@ -274,8 +274,10 @@ public class Employee2 {
         System.out.println("Max employee in department: "+max_employee_department);
 
         System.out.println("---------------------------------------");
-        Map<String,Double> average_salary_of_department = employees.stream().collect(Collectors.groupingBy(Employee2::getDepartment
-                ,Collectors.averagingDouble(Employee2::getSalary)));
+        Map<String,Double> average_salary_of_department = employees.stream().
+                collect(Collectors.groupingBy(
+                        Employee2::getDepartment,
+                        Collectors.averagingDouble(Employee2::getSalary)));
         System.out.println( "average salary of each department "+average_salary_of_department);
         System.out.println("---------------------------------------");
 
@@ -283,6 +285,16 @@ public class Employee2 {
         List<Employee2> max_salary_more_than_average = employees.stream().filter(a->a.getSalary()>value).toList();
         System.out.println("List of employees having salary more than overall average"+max_salary_more_than_average);
 
+        System.out.println("---------------------------------------");
+        Map<String, Double> deptAvgSalary = employees.stream()
+                .collect(Collectors.groupingBy(
+                        Employee2::getDepartment,
+                        Collectors.averagingDouble(Employee2::getSalary)
+                ));
 
+        List<Employee2> result2 = employees.stream()
+                .filter(e -> e.getSalary() > deptAvgSalary.get(e.getDepartment()))
+                .toList();
+        System.out.println("Employees earning more than their department's average salary" + result2);
     }
 }
