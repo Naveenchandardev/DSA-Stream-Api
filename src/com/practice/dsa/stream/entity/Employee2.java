@@ -276,6 +276,6 @@ public class Employee2 {
         System.out.println("---------------------------------------");
         Map<String,Double> average_salary_of_department = employees.stream().collect(Collectors.groupingBy(Employee2::getDepartment
                 ,Collectors.averagingDouble(Employee2::getSalary)));
-        System.out.println( "average salary of each department "+result);
+        System.out.println( "average salary of each department "+average_salary_of_department);
     }
 }
