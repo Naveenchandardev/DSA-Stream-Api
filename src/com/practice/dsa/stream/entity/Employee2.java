@@ -273,5 +273,9 @@ public class Employee2 {
                 .max(Map.Entry.comparingByValue()). orElse(null);
         System.out.println("Max employee in department: "+max_employee_department);
 
+        System.out.println("---------------------------------------");
+        Map<String,Double> average_salary_of_department = employees.stream().collect(Collectors.groupingBy(Employee2::getDepartment
+                ,Collectors.averagingDouble(Employee2::getSalary)));
+        System.out.println( "average salary of each department "+result);
     }
 }
